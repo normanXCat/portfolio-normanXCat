@@ -95,7 +95,13 @@ function EntryItem({
  * Section Parcours — deux colonnes structurées côte à côte (Expérience & Formation).
  * Pas de cartes, pas de ligne verticale de timeline : liste épurée avec périodes en colonne.
  */
-export function Parcours({ data }: { data: ParcoursData }) {
+export function Parcours({
+  data,
+  resumeUrl = "/curriculum_vitae_normaXCat.pdf",
+}: {
+  data: ParcoursData;
+  resumeUrl?: string;
+}) {
   return (
     <FadeIn
       as="section"
@@ -151,7 +157,7 @@ export function Parcours({ data }: { data: ParcoursData }) {
       <div className="mt-8 pt-4 border-t border-border/50 flex items-center justify-between flex-wrap gap-2 text-xs text-muted/70 italic">
         <span>Attestations et détails complets disponibles dans le CV.</span>
         <a
-          href="/curriculum_vitae_normaXCat.pdf"
+          href={resumeUrl}
           download
           className="link-underline text-accent not-italic font-sans text-xs font-medium"
         >

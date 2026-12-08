@@ -9,6 +9,7 @@ import { Skills } from "@/components/skills";
 import { Parcours } from "@/components/parcours";
 import { Certificates, type CertificateItem } from "@/components/certificates";
 import { Contact } from "@/components/contact";
+import { appendAssetVersion } from "@/lib/utils";
 
 /**
  * Extrait les dimensions réelles (width, height) depuis les en-têtes binaires
@@ -257,15 +258,25 @@ export default async function Home() {
   const galleryImages = await getGalleryImages();
   const certificates = await getCertificates();
 
+  const resumeUrl = appendAssetVersion(data.hero.resumeUrl, data.assetVersion);
+  const heroData = {
+    ...data.hero,
+    avatarUrl: appendAssetVersion(
+      data.hero.avatarUrl ?? "/profil.norman.png",
+      data.assetVersion
+    ),
+    resumeUrl,
+  };
+
   return (
     <>
-      <Hero data={data.hero} />
+      <Hero data={heroData} />
       <About text={data.about} />
       <Projects data={data.projects} />
       {data.approach && <Approach data={data.approach} />}
       {galleryImages.length > 0 && <Gallery images={galleryImages} />}
       <Skills data={data.skills} />
-      <Parcours data={data.parcours} />
+      <Parcours data={data.parcours} resumeUrl={resumeUrl} />
       {certificates.length > 0 && <Certificates data={certificates} />}
       <Contact data={data.contact} />
     </>

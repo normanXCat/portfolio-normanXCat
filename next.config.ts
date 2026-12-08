@@ -1,7 +1,21 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    localPatterns: [
+      {
+        pathname: "/profil.norman.png",
+      },
+      {
+        pathname: "/gallery/**",
+        search: "",
+      },
+      {
+        pathname: "/certificates/**",
+        search: "",
+      },
+    ],
+  },
 };
 
 export default nextConfig;

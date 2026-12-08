@@ -1,9 +1,11 @@
 {
+  "assetVersion": "20261208",
   "hero": {
     "name": "Norman Vonizara",
     "title": "Ingénierie logicielle & Réseaux | Télécommunications, IA & DevOps",
     "tagline": "Conception de solutions digitales robustes, pensées comme un ingénieur, de l'infrastructure à l'expérience utilisateur.",
     "location": "Antsiranana, Madagascar",
+    "avatarUrl": "/profil.norman.png",
     "resumeUrl": "/curriculum_vitae_normaXCat.pdf",
     "links": {
       "github": "https://github.com/normanXCat",

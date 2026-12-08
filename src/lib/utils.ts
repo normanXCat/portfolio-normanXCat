@@ -10,3 +10,13 @@ import { twMerge } from "tailwind-merge";
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
+
+/**
+ * Ajoute un paramètre de version (?v=...) à une URL locale d'asset afin de contourner
+ * le cache navigateur/CDN lorsque le fichier est remplacé sous le même nom.
+ */
+export function appendAssetVersion(url: string, version?: string): string {
+  if (!version) return url;
+  const separator = url.includes("?") ? "&" : "?";
+  return `${url}${separator}v=${encodeURIComponent(version)}`;
+}
